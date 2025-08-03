@@ -8,14 +8,8 @@ import java.sql.*;
 import java.time.LocalDate;
 
 public class UserDAO {
-    /**
-     * Validates user credentials against the database.
-     * @return A User object if valid, otherwise null.
-     */
     public User validateUser(String username, String password) {
-        // In a real app, passwords should be hashed. This is a simple check for the project.
         String sql = "SELECT * FROM users WHERE username = ? AND password_hash = ?";
-
         try (Connection conn = DatabaseConnector.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 

@@ -38,8 +38,7 @@ public class LoginFrame extends JFrame {
         User user = userDAO.validateUser(username, password);
 
         if (user != null) {
-            dispose(); // Close the login window
-            // Create and show the main application window
+            dispose();
             MainFrame mainFrame = new MainFrame(user);
             mainFrame.setVisible(true);
         } else {
@@ -48,14 +47,11 @@ public class LoginFrame extends JFrame {
     }
 
     public static void main(String[] args) {
-        // Set a modern look and feel
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-        // Run the login frame on the Event Dispatch Thread
         SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 }

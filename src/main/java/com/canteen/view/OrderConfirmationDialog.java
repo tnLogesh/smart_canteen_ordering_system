@@ -18,7 +18,6 @@ public class OrderConfirmationDialog extends JDialog {
 
         JLabel qrCodeLabel = new JLabel(new ImageIcon(qrImage));
 
-        // --- THE FIX IS HERE ---
         // We create a new panel for the bottom section
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS)); // Stack components vertically
@@ -31,14 +30,12 @@ public class OrderConfirmationDialog extends JDialog {
         okButton.setAlignmentX(Component.CENTER_ALIGNMENT); // Center align the button
         okButton.addActionListener(e -> dispose());
 
-        // Add a small space between the label and the button
         bottomPanel.add(Box.createRigidArea(new Dimension(0, 10)));
         bottomPanel.add(tokenLabel);
         bottomPanel.add(Box.createRigidArea(new Dimension(0, 10)));
         bottomPanel.add(okButton);
         bottomPanel.add(Box.createRigidArea(new Dimension(0, 5)));
 
-        // Now we add the components to the main dialog's layout
         add(titleLabel, BorderLayout.NORTH);
         add(qrCodeLabel, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH); // Add the single bottom panel

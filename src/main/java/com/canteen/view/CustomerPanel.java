@@ -1,16 +1,15 @@
 package com.canteen.view;
 
-// --- MISSING IMPORTS ADDED HERE ---
 import com.canteen.dao.MenuItemDAO;
-import com.canteen.dao.OrderDAO; // <-- ADDED
+import com.canteen.dao.OrderDAO;
 import com.canteen.model.MenuItem;
 import com.canteen.model.User;
-import com.canteen.util.QRCodeGenerator; // <-- ADDED
+//import com.canteen.util.QRCodeGenerator;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.image.BufferedImage; // <-- ADDED
+//import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
@@ -31,9 +30,7 @@ public class CustomerPanel extends JPanel {
     private JCheckBox preOrderCheckBox;
     private com.toedter.calendar.JDateChooser fulfillmentDateChooser;
 
-    private User user; // <-- ADDED: To store the logged-in user
-
-    // Replace your existing constructor in CustomerPanel.java with this one.
+    private User user;
 
     public CustomerPanel(User user) {
         this.user = user;
@@ -122,8 +119,6 @@ public class CustomerPanel extends JPanel {
             }
         });
 
-        // Inside the placeOrderButton's listener in CustomerPanel.java
-
         placeOrderButton.addActionListener(e -> {
             if (cartItems.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Your cart is empty.", "Empty Cart", JOptionPane.WARNING_MESSAGE);
@@ -132,7 +127,6 @@ public class CustomerPanel extends JPanel {
 
             double totalAmount = cartItems.stream().mapToDouble(MenuItem::getPrice).sum();
 
-            // --- FIX: Declare fulfillmentDate here with a default value ---
             LocalDate fulfillmentDate = LocalDate.now();
 
             // --- BIRTHDAY DISCOUNT LOGIC ---
@@ -142,7 +136,6 @@ public class CustomerPanel extends JPanel {
                     return;
                 }
 
-                // Convert java.util.Date to java.time.LocalDate and assign it
                 java.util.Date selectedDate = fulfillmentDateChooser.getDate();
                 fulfillmentDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 
@@ -162,9 +155,6 @@ public class CustomerPanel extends JPanel {
                     }
                 }
             }
-            // --- END OF DISCOUNT LOGIC ---
-
-            // Now, proceed with the payment simulation
             PaymentDialog paymentDialog = new PaymentDialog((JFrame) SwingUtilities.getWindowAncestor(this), totalAmount, "your-upi-id@okhdfcbank");
             paymentDialog.setVisible(true);
 

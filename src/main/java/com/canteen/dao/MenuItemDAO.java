@@ -11,13 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MenuItemDAO {
-
-    /**
-     * Retrieves all available menu items from the database.
-     * @return A list of MenuItem objects.
-     */
-    // Inside the MenuItemDAO class...
-
     public boolean addMenuItem(MenuItem item) {
         String sql = "INSERT INTO menu_items (name, category, price, quantity_in_stock) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnector.getConnection();
@@ -33,7 +26,6 @@ public class MenuItemDAO {
             return false;
         }
     }
-
     public boolean updateMenuItem(MenuItem item) {
         String sql = "UPDATE menu_items SET name = ?, category = ?, price = ?, quantity_in_stock = ? WHERE item_id = ?";
         try (Connection conn = DatabaseConnector.getConnection();
@@ -50,7 +42,6 @@ public class MenuItemDAO {
             return false;
         }
     }
-
     public boolean deleteMenuItem(int itemId) {
         String sql = "DELETE FROM menu_items WHERE item_id = ?";
         try (Connection conn = DatabaseConnector.getConnection();
@@ -77,7 +68,6 @@ public class MenuItemDAO {
                 double price = rs.getDouble("price");
                 String category = rs.getString("category");
                 int quantity = rs.getInt("quantity_in_stock");
-                // The prepTime variable is now removed
                 menuItems.add(new MenuItem(id, name, price, category, quantity));
             }
         } catch (SQLException e) {
@@ -85,6 +75,4 @@ public class MenuItemDAO {
         }
         return menuItems;
     }
-
-    // TODO: Add other methods later like addMenuItem(), updateMenuItem(), etc. for the AdminPanel.
-}
+ }

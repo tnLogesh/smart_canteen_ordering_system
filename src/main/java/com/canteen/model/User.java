@@ -9,7 +9,6 @@ public class User {
     public enum UserRole {
         CUSTOMER, ADMIN
     }
-
     // Constructor
     public User(int userId, String username, LocalDate dateOfBirth, UserRole role) {
         this.userId = userId;
@@ -17,7 +16,6 @@ public class User {
         this.dateOfBirth = dateOfBirth;
         this.role = role;
     }
-
     // Getters
     public int getUserId() { return userId; }
     public String getUsername() { return username; }

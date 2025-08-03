@@ -12,15 +12,6 @@ import java.sql.Date;
 import java.util.*;
 
 public class OrderDAO {
-    // Inside the OrderDAO class...
-    // Inside the OrderDAO class...
-
-    /**
-     * Marks an order as COMPLETED, but only if its current status is READY.
-     * This simulates a secure handover after QR code verification.
-     * @param orderId The ID of the order to complete.
-     * @return true if the order was successfully completed, false otherwise.
-     */
     public boolean completeOrder(int orderId) {
         String sql = "UPDATE orders SET status = 'COMPLETED' WHERE order_id = ? AND status = 'READY'";
         try (Connection conn = DatabaseConnector.getConnection();
@@ -69,8 +60,6 @@ public class OrderDAO {
             return false;
         }
     }
-    // This method uses a Map to return item names and their quantities
-// Don't forget to import java.util.Map and java.util.HashMap
     public Map<String, Integer> getOrderDetails(int orderId) {
         Map<String, Integer> orderDetails = new HashMap<>();
         String sql = "SELECT mi.name, oi.quantity FROM order_items oi " +
@@ -89,15 +78,7 @@ public class OrderDAO {
         }
         return orderDetails;
     }
-    /**
-     * Places a new order into the database. This is a transactional operation.
-     * It creates an order, adds order items, and updates menu stock.
-     * @return The ID of the newly created order, or -1 if the transaction fails.
-     */
-    // Replace the old placeOrder method in OrderDAO.java with this one
-
     public int placeOrder(User user, List<MenuItem> cartItems, double totalAmount, LocalDate fulfillmentDate) {
-        // Updated SQL to include total_amount
         String insertOrderSQL = "INSERT INTO orders (user_id, order_timestamp, status, fulfillment_date, total_amount) VALUES (?, ?, ?, ?, ?)";
         String insertOrderItemSQL = "INSERT INTO order_items (order_id, item_id, quantity) VALUES (?, ?, ?)";
         String updateStockSQL = "UPDATE menu_items SET quantity_in_stock = quantity_in_stock - ? WHERE item_id = ?";

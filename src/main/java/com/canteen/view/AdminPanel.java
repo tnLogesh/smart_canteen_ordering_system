@@ -31,8 +31,6 @@ public class AdminPanel extends JPanel {
         add(tabbedPane, BorderLayout.CENTER);
         startOrderRefreshTimer();
     }
-
-    // Replace the entire old method with this one
     private JPanel createLiveOrdersPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -43,18 +41,15 @@ public class AdminPanel extends JPanel {
         JScrollPane detailsScrollPane = new JScrollPane(orderDetailsTable);
         detailsScrollPane.setBorder(BorderFactory.createTitledBorder("Details for Selected Order"));
 
-        // --- The main orders table (as before) ---
         orderTableModel = new DefaultTableModel(new Object[]{"Token ID", "User ID", "Time", "Status"}, 0);
         ordersTable = new JTable(orderTableModel);
         JScrollPane ordersScrollPane = new JScrollPane(ordersTable);
         ordersScrollPane.setBorder(BorderFactory.createTitledBorder("Live Order Queue"));
 
-        // --- NEW: Use a JSplitPane to show both tables ---
         JSplitPane splitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, ordersScrollPane, detailsScrollPane);
         splitPane.setResizeWeight(0.6); // Give more space to the main orders table initially
         panel.add(splitPane, BorderLayout.CENTER);
 
-        // --- Controls Panel (as before) ---
         JPanel controlsPanel = new JPanel(new BorderLayout());
         JPanel readyButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         markReadyButton = new JButton("Mark Selected as Ready");
@@ -72,19 +67,15 @@ public class AdminPanel extends JPanel {
 
         panel.add(controlsPanel, BorderLayout.SOUTH);
 
-        // --- NEW: Add a listener to the ordersTable ---
         ordersTable.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting() && ordersTable.getSelectedRow() != -1) {
                 int selectedRow = ordersTable.getSelectedRow();
                 int orderId = (int) orderTableModel.getValueAt(selectedRow, 0);
 
-                // Fetch and display details for the selected order
                 OrderDAO dao = new OrderDAO();
                 Map<String, Integer> details = dao.getOrderDetails(orderId);
 
-                // Clear previous details
                 orderDetailsTableModel.setRowCount(0);
-                // Populate with new details
                 for (Map.Entry<String, Integer> entry : details.entrySet()) {
                     orderDetailsTableModel.addRow(new Object[]{entry.getKey(), entry.getValue()});
                 }
@@ -95,7 +86,7 @@ public class AdminPanel extends JPanel {
         markReadyButton.addActionListener(e -> markOrderAsReady());
         verifyButton.addActionListener(e -> completeOrder(verifyOrderIdField.getText()));
 
-        loadOrders(); // Initial load
+        loadOrders();
         return panel;
     }
 
@@ -154,8 +145,6 @@ public class AdminPanel extends JPanel {
             }
         };
         loadData.run();
-
-        // --- NEW: Add a listener to the table to populate the form when a row is clicked ---
         allItemsTable.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting() && allItemsTable.getSelectedRow() != -1) {
                 int selectedRow = allItemsTable.getSelectedRow();
@@ -226,11 +215,9 @@ public class AdminPanel extends JPanel {
         orderTableModel.setRowCount(0);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-        // Add orders that need action first
         for (Order order : placedOrders) {
             orderTableModel.addRow(new Object[]{order.getOrderId(), order.getUserId(), order.getOrderTimestamp().format(formatter), order.getStatus()});
         }
-        // Then add orders that are ready for pickup
         for (Order order : readyOrders) {
             orderTableModel.addRow(new Object[]{order.getOrderId(), order.getUserId(), order.getOrderTimestamp().format(formatter), order.getStatus()});
         }

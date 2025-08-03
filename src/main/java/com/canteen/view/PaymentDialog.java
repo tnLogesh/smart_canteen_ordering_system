@@ -5,12 +5,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
+//import java.nio.charset.StandardCharsets;
 
 public class PaymentDialog extends JDialog {
     private boolean paymentConfirmed = false;
 
-    // Replace the existing constructor with this one
     public PaymentDialog(JFrame parent, double amount, String upiId) {
         super(parent, "Complete Your Payment", true);
         setSize(400, 500);
@@ -19,7 +18,6 @@ public class PaymentDialog extends JDialog {
 
         try {
             String orderNote = "Canteen Order";
-            // --- THIS IS THE ONLY LINE THAT CHANGED ---
             String upiUrl = String.format("upi://pay?pa=%s&pn=Canteen&am=%.2f&cu=INR&tn=%s",
                     upiId, amount, URLEncoder.encode(orderNote, "UTF-8"));
 

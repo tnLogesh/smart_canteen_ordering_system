@@ -6,8 +6,6 @@ public class MenuItem {
     private double price;
     private String category;
     private int quantityInStock;
-
-    // Updated Constructor without prep time
     public MenuItem(int itemId, String name, double price, String category, int quantityInStock) {
         this.itemId = itemId;
         this.name = name;
@@ -17,14 +15,25 @@ public class MenuItem {
     }
 
     // Getters
-    public int getItemId() { return itemId; }
-    public String getName() { return name; }
-    public double getPrice() { return price; }
-    public String getCategory() { return category; }
-    public int getQuantityInStock() { return quantityInStock; }
+    public int getItemId() {
+        return itemId;
+    }
+    public String getName() {
+        return name;
+    }
+    public double getPrice() {
+        return price;
+    }
+    public String getCategory() {
+        return category;
+    }
+    public int getQuantityInStock() {
+        return quantityInStock;
+    }
 
     // Setter for stock
     public void setQuantityInStock(int quantityInStock) {
+
         this.quantityInStock = quantityInStock;
     }
 }
